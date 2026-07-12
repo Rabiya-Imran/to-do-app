@@ -6,7 +6,6 @@ body{
   display: flex;
   flex-direction: column;
   align-items: center;
-/* align-content: space-around; */
 }
 h1{
  font-size: 60px;
@@ -28,6 +27,8 @@ h1{
   width: 400px;
   height: fit-content;
   border-radius: 4px;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 #task-list{
   list-style: none;
@@ -40,7 +41,4 @@ background: white;
 border-radius: 5px;
 cursor: pointer;
 font-size: 16px;
-}
-#input::selection{
-  border-color: black;
 }
