@@ -1,30 +1,27 @@
-const Input = document.getElementById("input");
-const addBtn = document.getElementById("add-button");
+const inputTask = document.getElementById("input");
+const Btn = document.getElementById("add-Button");
 const taskList = document.getElementById("task-list");
 
-addBtn.addEventListener("click", () => {
-  const input = Input.value.trim();
-
+Btn.addEventListener("click", () => {
+  const input = inputTask.value.trim();
   if (input === "") {
-    alert("Add Task First");
+    alert("Please add the task first.");
     return;
   }
+
+  const li = document.createElement("li");
+  const span = document.createElement("span");
+  span.textContent = `${input}`;
   const checkBox = document.createElement("input");
   checkBox.type = "checkbox";
-  checkBox.class = "check";
-  const task = document.createElement("li");
-  const span = document.createElement("span");
-  span.textContent = input;
-
-  task.appendChild(span);
-  task.prepend(checkBox);
-
-  taskList.appendChild(task);
+  checkBox.classList.add("checkbox");
+  li.append(span);
+  li.prepend(checkBox);
+  taskList.appendChild(li);
 
   checkBox.addEventListener("change", () => {
-    span.classList.add("completed");
+    li.classList.toggle("completed");
     checkBox.disabled = true;
   });
-
-  Input.value = "";
+  inputTask.value = "";
 });
